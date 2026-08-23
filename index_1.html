@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>La Carta — Comida al Paso</title>
+<meta name="description" content="Completos, sándwiches, papas, pichanga, chorrillana, pastas y bebidas — hechos al momento." />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #1e1a16;
+    --bg-panel: #292219;
+    --bg-panel-2: #241f18;
+    --text: #efe6d6;
+    --text-dim: #b3a690;
+    --text-faint: #7f7360;
+    --accent: #de9a4e;
+    --accent-soft: #c97f36;
+    --accent-2: #93a565;
+    --rule: #443a2e;
+    --rule-soft: #352d23;
+    --font-display: 'Fraunces', 'Iowan Old Style', 'Georgia', serif;
+    --font-body: 'Karla', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(222, 154, 78, 0.06), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(147, 165, 101, 0.06), transparent 45%);
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 1.35rem 5rem;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    text-align: center;
+    padding: 3.5rem 1.35rem 3rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .hero-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1.1rem;
+    color: var(--accent);
+  }
+
+  .kicker {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1.brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    font-size: clamp(2.5rem, 10vw, 3.6rem);
+    line-height: 1.02;
+    margin: 0.5rem 0 0.75rem;
+    text-wrap: balance;
+    color: var(--text);
+  }
+
+  .tagline {
+    font-size: 1rem;
+    color: var(--text-dim);
+    max-width: 34ch;
+    margin: 0 auto 1.8rem;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .cta:hover { background: var(--accent-soft); transform: translateY(-1px); }
+  .cta svg { width: 14px; height: 14px; }
+
+  .hero-rule {
+    max-width: 680px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ---------- Section ---------- */
+
+  section.cat {
+    margin-top: 2.75rem;
+  }
+
+  .cat-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cat-icon {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    color: var(--accent);
+  }
+
+  .cat.cold .cat-icon { color: var(--accent-2); }
+
+  .cat-head h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--text);
+  }
+
+  .cat.cold .cat-head h2 { color: var(--text); }
+
+  .cat-head::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .cat-note {
+    font-size: 0.85rem;
+    color: var(--text-faint);
+    font-style: italic;
+    margin: 0 0 1.1rem 3.15rem;
+  }
+
+  /* ---------- Items ---------- */
+
+  ul.items {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 3.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  li.item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .item-name {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.03rem;
+    color: var(--text);
+  }
+
+  .item-desc {
+    font-size: 0.89rem;
+    color: var(--text-dim);
+    max-width: 62ch;
+  }
+
+  .sizes {
+    display: inline-flex;
+    gap: 0.4rem;
+    margin-left: 0.55rem;
+    vertical-align: middle;
+  }
+
+  .size-pill {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.15rem 0.5rem;
+  }
+
+  .pasta-fija {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    border-radius: 4px;
+    padding: 0.15rem 0.45rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .pasta-box {
+    margin-left: 3.15rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--rule-soft);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+  }
+
+  .pasta-box .item-desc { margin-top: 0.25rem; }
+
+  .pasta-divider {
+    border: none;
+    border-top: 1px dashed var(--rule);
+    margin: 0.95rem 0;
+  }
+
+  @media (max-width: 480px) {
+    .cat-note, ul.items, .pasta-box { margin-left: 0; padding-left: 0; }
+    .cat-icon { width: 28px; height: 28px; }
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    text-align: center;
+    margin: 3.5rem auto 0;
+    max-width: 680px;
+    padding: 1.6rem 1.35rem 0;
+    border-top: 1px solid var(--rule);
+    font-size: 0.78rem;
+    color: var(--text-faint);
+  }
+
+  footer .flame { color: var(--accent-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    section.cat { animation: rise 0.5s ease both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <svg class="hero-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 28c0-9 8-16 24-16s24 7 24 16" />
+      <path d="M6 30c0 5 4 9 9 9h34c5 0 9-4 9-9" />
+      <path d="M6 30c-1 4 1 8 5 9" />
+      <path d="M58 30c1 4-1 8-5 9" />
+      <path d="M16 24c2-2 5-2 7 0s5 2 7 0 5-2 7 0 5 2 7 0 5-2 7 0" stroke="var(--accent-2)" />
+    </svg>
+    <div class="kicker">Comida al paso · A la plancha</div>
+    <h1 class="brand">La Carta</h1>
+    <p class="tagline">Completos, sándwiches, papas, pichanga, chorrillana y pastas — hechos al momento, con ingredientes frescos.</p>
+    <a class="cta" href="#menu">
+      Ver la carta
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3 8l5 5 5-5"/></svg>
+    </a>
+  </div>
+
+  <hr class="hero-rule" />
+
+  <div class="wrap" id="menu">
+
+    <section class="cat">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 21c0-7 6-12 18-12s18 5 18 12" />
+          <path d="M5 22c0 4 3 7 7 7h24c4 0 7-3 7-7" />
+          <path d="M12 18c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3.5 1.5 5 0" />
+        </svg>
+        <h2>Completos</h2>
+      </div>
+      <p class="cat-note">Vienesa a la plancha, pan tostado, aderezos frescos.</p>
+      <ul class="items">
+        <li class="item"><span class="item-name">Especial Mayo</span><span class="item-desc">Vienesa, mayonesa.</span></li>
+        <li class="item"><span class="item-name">Especial Tomate</span><span class="item-desc">Vienesa, tomate picado.</span></li>
+        <li class="item"><span class="item-name">Especial Palta</span><span class="item-desc">Vienesa, palta.</span></li>
+        <li class="item"><span class="item-name">Especial Chucrut</span><span class="item-desc">Vienesa, chucrut.</span></li>
+        <li class="item"><span class="item-name">Especial Salsa Americana</span><span class="item-desc">Vienesa, salsa americana.</span></li>
+        <li class="item"><span class="item-name">Italiano</span><span class="item-desc">Vienesa, palta, tomate, mayonesa.</span></li>
+        <li class="item"><span class="item-name">Completísimo</span><span class="item-desc">Vienesa, palta, tomate, mayonesa, chucrut y salsa americana.</span></li>
+      </ul>
+    </section>
+
+    <section class="cat">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 30 24 8l18 22" />
+          <path d="M9 27h30" />
+          <path d="M12 24h24" />
+          <path d="M6 30c0 5.5 8 8 18 8s18-2.5 18-8" />
+        </svg>
+        <h2>As</h2>
+      </div>
+      <p class="cat-note">Sándwich de churrasco o carne mechada, a la plancha.</p>
+      <ul class="items">
+        <li class="item"><span class="item-name">As Luco</span><span class="item-desc">Carne, queso derretido.</span></li>
+        <li class="item"><span class="item-name">As Italiano</span><span class="item-desc">Carne, palta, tomate, mayonesa.</span></li>
+        <li class="item"><span class="item-name">As Chacarero</span><span class="item-desc">Carne, poroto verde, tomate, ají verde.</span></li>
+        <li class="item"><span class="item-name">As Completísimo</span><span class="item-desc">Carne con todos los aderezos.</span></li>
+      </ul>
+    </section>
+
+    <section class="cat">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 44 12 16h24l-3 28" />
+          <path d="M12 16 15 6h4l1 10" />
+          <path d="M20 16l1-11h6l1 11" />
+          <path d="M28 16l1-10h4l3 10" />
+        </svg>
+        <h2>Papas Fritas</h2>
+      </div>
+      <ul class="items">
+        <li class="item">
+          <span class="item-name">Papas Fritas<span class="sizes"><span class="size-pill">Chica</span><span class="size-pill">Mediana</span><span class="size-pill">Grande</span></span></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="cat">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 44 12 16h24l-3 28" />
+          <path d="M12 16 15 6h4l1 10" />
+          <path d="M20 16l1-11h6l1 11" />
+          <path d="M28 16l1-10h4l3 10" />
+          <circle cx="24" cy="30" r="4.5" stroke="var(--accent-2)" />
+        </svg>
+        <h2>Salchipapas</h2>
+      </div>
+      <ul class="items">
+        <li class="item">
+          <span class="item-name">Salchipapas<span class="sizes"><span class="size-pill">Chica</span><span class="size-pill">Mediana</span><span class="size-pill">Grande</span></span></span>
+          <span class="item-desc">Papas fritas con salchicha.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="cat">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 26c0-8 8-14 18-14s18 6 18 14" />
+          <ellipse cx="24" cy="26" rx="18" ry="6" />
+          <path d="M38 14l5-5" />
+        </svg>
+        <h2>Pichanga</h2>
+      </div>
+      <ul class="items">
+        <li class="item">
+          <span class="item-name">Pichanga<span class="sizes"><span class="size-pill">Chica</span><span class="size-pill">Mediana</span><span class="size-pill">Grande</span></span></span>
+          <span class="item-desc">Papas fritas, vacuno, cerdo, pollo, longaniza y salchicha, huevo duro, aceitunas, pickles, tomate, palta y cuadritos de queso.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="cat">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 26c0-8 8-14 18-14s18 6 18 14" />
+          <ellipse cx="24" cy="26" rx="18" ry="6" />
+          <path d="M38 14l5-5" />
+        </svg>
+        <h2>Chorrillana</h2>
+      </div>
+      <ul class="items">
+        <li class="item">
+          <span class="item-name">Chorrillana<span class="sizes"><span class="size-pill">Chica</span><span class="size-pill">Mediana</span><span class="size-pill">Grande</span></span></span>
+          <span class="item-desc">Papas fritas, carne a la plancha, cebolla caramelizada y huevo frito.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="cat">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6c-3 5-3 8 0 12" />
+          <path d="M26 6c-3 5-3 8 0 12" />
+          <path d="M14 18h20l-3 22a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z" />
+        </svg>
+        <h2>Snacks</h2>
+      </div>
+      <p class="cat-note">Con salsas a elección.</p>
+      <ul class="items">
+        <li class="item"><span class="item-name">Pollo Crispy</span><span class="item-desc">Alitas de pollo.</span></li>
+        <li class="item"><span class="item-name">Nuggets</span></li>
+        <li class="item"><span class="item-name">Aros de Cebolla</span></li>
+        <li class="item"><span class="item-name">Tenders de Pollo</span><span class="item-desc">Dedos de pollo.</span></li>
+        <li class="item"><span class="item-name">Empanadas de Queso</span></li>
+      </ul>
+    </section>
+
+    <section class="cat">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 20h30l-2 18a5 5 0 0 1-5 4H16a5 5 0 0 1-5-4z" />
+          <path d="M39 22h3a5 5 0 0 1 0 10h-2" />
+          <path d="M16 20c0-6 4-10 8-10s8 4 8 10" stroke-dasharray="1 4" />
+        </svg>
+        <h2>Pastas del Día</h2>
+      </div>
+      <div class="pasta-box">
+        <div class="item-name">Boloñesa<span class="pasta-fija">Todos los días</span></div>
+        <p class="item-desc">Fideos con salsa boloñesa — siempre disponible.</p>
+        <hr class="pasta-divider" />
+        <div class="item-name">Segunda opción del día</div>
+        <p class="item-desc">Una salsa distinta cada día — pregunta cuál toca hoy.</p>
+      </div>
+    </section>
+
+    <section class="cat cold">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 18h20v14a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" />
+          <path d="M31 21h4a5 5 0 0 1 0 10h-3" />
+          <path d="M17 12c-2 2-2 3 0 5" />
+          <path d="M23 12c-2 2-2 3 0 5" />
+        </svg>
+        <h2>Bebidas Calientes</h2>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="item-name">Café</span><span class="item-desc">De máquina, suelto o en sachet.</span></li>
+        <li class="item"><span class="item-name">Té</span></li>
+      </ul>
+    </section>
+
+    <section class="cat cold">
+      <div class="cat-head">
+        <svg class="cat-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 8h20l-3 34a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3z" />
+          <path d="M12.5 16h23" />
+          <path d="M28 4l4 6" />
+        </svg>
+        <h2>Jugos y Bebidas Frías</h2>
+      </div>
+      <ul class="items">
+        <li class="item"><span class="item-name">Jugo Natural</span><span class="item-desc">De fruta fresca del día.</span></li>
+        <li class="item"><span class="item-name">Bebidas Frías</span></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer>
+    Hecho al momento, con ingredientes frescos <span class="flame">●</span> Pregunta por la pasta del día
+  </footer>
+
+</body>
+</html>
